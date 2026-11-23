@@ -1,0 +1,55 @@
+[project]
+name = "polybtc"
+version = "0.1.0"
+description = "Bot for Polymarket US's BTC Up or Down 5- and 15-minute markets: record, backtest, paper trade, then live."
+readme = "README.md"
+authors = [
+    { name = "Dean Terrizzi" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=50.0.2",
+    "fastapi>=0.163.2",
+    "httpx>=0.28.1",
+    "pywebview>=6.2.1",
+    "uvicorn[standard]>=0.54.0",
+    "websockets>=17.4",
+]
+
+[project.scripts]
+polybtc-record = "polybtc.recorder:main"
+polybtc-history = "polybtc.history:main"
+polybtc-calibrate = "polybtc.calibrate:main"
+polybtc-service = "polybtc.service:main"
+polybtc-app = "polybtc.app:main"
+polybtc-research = "polybtc.research:main"
+polybtc-account = "polybtc.account:main"
+polybtc-making = "polybtc.makerlab:main"
+polybtc-tape = "polybtc.tape:main"
+polybtc-indicators = "polybtc.indicators:main"
+polybtc-scalp = "polybtc.scalp:main"
+polybtc-timing = "polybtc.timing:main"
+polybtc-btc = "polybtc.btc:main"
+polybtc-edges = "polybtc.edges:main"
+polybtc-ai = "polybtc.ai:main"
+polybtc-publish = "polybtc.publish:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+]

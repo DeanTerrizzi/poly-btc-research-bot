@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets: API keys and account credentials never go in git
+.env
+*.env
+
+# Recorded market data is large; keep it out of git
+data/
+
+# Tool caches and OS clutter
+.pytest_cache/
+.ruff_cache/
+.DS_Store

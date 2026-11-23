@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Poly BTC</title>
+  <link rel="icon" href="/static/icon.png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>
+    // Script errors go to data/logs/app.log, since the Mac window has no console to look at
+    (function () {
+      function report(message, where) {
+        try {
+          fetch("/api/client-error", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: String(message).slice(0, 500), where: String(where || "").slice(0, 200) }) });
+        } catch (e) { /* nothing more to do */ }
+      }
+      window.addEventListener("error", function (e) { report(e.message, (e.filename || "") + ":" + (e.lineno || "")); });
+      window.addEventListener("unhandledrejection", function (e) { report(e.reason && (e.reason.stack || e.reason.message) || e.reason, "promise"); });
+    })();
+  </script>
+  <script src="/static/vendor/lightweight-charts.js"></script>
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/static/icon.png" alt="">
+        <div>
+          <b>Poly BTC</b>
+          <span>BTC Up or Down</span>
+        </div>
+      </div>
+      <nav id="nav" class="nav" aria-label="Pages"></nav>
+      <div class="sidebar-foot">
+        <div id="live-status" class="status neutral"><i class="status-icon"></i><span>Connecting…</span></div>
+        <div id="live-detail" class="muted small"></div>
+        <div class="paper-only"><b>Paper only.</b> This app never places a real order.</div>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="titles">
+          <h1 id="title">Live</h1>
+          <div id="subtitle" class="subtitle"></div>
+        </div>
+        <div class="spacer"></div>
+        <div id="length" class="segmented length" role="tablist" aria-label="Window length"></div>
+        <div id="timers" class="timers" aria-label="Time left in the open window"></div>
+        <div id="clocks" class="clocks"><span class="local"></span><span class="utc muted"></span></div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+</body>
+</html>
