@@ -59,7 +59,8 @@ def test_the_scan_stops_anything_private(tmp_path):
         f'DATA = "{FAKE_HOME}"\n'
         f'API_KEY = "{FAKE_KEY}"\n'
         f'{FAKE_PEM}\n'
-        'print("hello from alex")\n')
+        'print("hello from alex")\n'
+        '[badge](https://github.com/Alex/poly-btc-research-bot/actions)\n')
     (dest / "secret.env").write_text("x\n")
     (dest / "src" / "blob.bin").write_bytes(b"\xff\xfe\x00")
     hits = scan(dest, private_emails(repo), f"Commit by {EMAIL}", user="alex")
@@ -70,6 +71,6 @@ def test_the_scan_stops_anything_private(tmp_path):
     assert ("src/leak.py", 4, "what looks like a credential") in found
     assert ("src/leak.py", 5, "a private key") in found
     assert ("src/leak.py", 6, "this Mac's user name") in found
-    assert not any(h.line == 2 for h in hits if h.where == "src/leak.py")
+    assert not any(h.line in (2, 7) for h in hits if h.where == "src/leak.py")  # allowed
     assert ("secret.env", 0, "a file that stays private") in found
     assert ("src/blob.bin", 0, "a binary file that isn't an image of ours") in found

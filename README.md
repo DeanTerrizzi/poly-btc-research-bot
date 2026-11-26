@@ -1,5 +1,7 @@
 # Poly BTC: can a model beat a Bitcoin prediction market?
 
+[![Tests](https://github.com/DeanTerrizzi/poly-btc-research-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/DeanTerrizzi/poly-btc-research-bot/actions/workflows/tests.yml)
+
 A research and paper-trading system for Polymarket US's Bitcoin "Up or Down" markets, which
 settle every 5 and 15 minutes. It records the markets second by second, tests trading
 strategies on what it records, and runs them as simulated accounts. It never places a real

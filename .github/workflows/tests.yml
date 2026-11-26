@@ -1,0 +1,21 @@
+# Runs the tests and the linter on every push to the public copy (the private repository skips
+# it). The README's badge shows the latest result.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Test
+        run: uv run pytest -q

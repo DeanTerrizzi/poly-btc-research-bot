@@ -106,10 +106,15 @@ def export(repo: Path, dest: Path) -> None:
         pyproject.write_text(AUTHOR_EMAIL.sub(r"\1 }", pyproject.read_text()))
 
 
+# The public repository's own address (in the README's tests badge): its owner's login is
+# public by nature, so it isn't counted as this Mac's user name
+OWN_ADDRESS = re.compile(rf"github\.com/[A-Za-z0-9-]+/{PUBLIC_REPO}\b", re.IGNORECASE)
+
+
 def scan_text(where: str, text: str, emails: set[str], user: str) -> list[Hit]:
     hits = []
     for number, line in enumerate(text.splitlines(), 1):
-        lower = line.lower()
+        lower = OWN_ADDRESS.sub("github.com/OWNER/" + PUBLIC_REPO, line).lower()
         if any(e in lower for e in emails):
             hits.append(Hit(where, number, "a private email address"))
         if user and re.search(rf"(?<![A-Za-z0-9]){re.escape(user.lower())}(?![A-Za-z0-9])",
