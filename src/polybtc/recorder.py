@@ -80,7 +80,9 @@ import argparse
 import json
 import math
 import os
+import shutil
 import signal
+import subprocess
 import sys
 import time
 from collections import ChainMap
@@ -1061,6 +1063,18 @@ def _stop(signum, frame):
     raise KeyboardInterrupt
 
 
+def stay_awake(pid: int, which=shutil.which, start=subprocess.Popen):
+    """Keep the Mac from sleeping while this recorder runs and the Mac is on mains power:
+    macOS's `caffeinate -s` (system sleep is prevented on AC power only, so a laptop on battery
+    still sleeps and saves its charge), ending by itself when process `pid` does (`-w`). It can't
+    stop the sleep that closing a laptop's lid causes. None where there's no caffeinate."""
+    path = which("caffeinate")
+    if path is None:
+        return None
+    return start([path, "-s", "-w", str(pid)], stdout=subprocess.DEVNULL,
+                 stderr=subprocess.DEVNULL)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--data", type=Path, default=DATA_DIR, help="folder to save into")
@@ -1076,6 +1090,7 @@ def main(argv: list[str] | None = None) -> None:
         sys.exit("Already recording: another recorder, probably the background service, is "
                  "saving to this data folder.\nSee: uv run polybtc-service status")
     keys = load_keys(Path(__file__).resolve().parents[2])
+    stay_awake(os.getpid())
     client = PublicClient(timeout=LIVE_TIMEOUT, attempts=1)
 
     def taker(name: str, rules, horizons: tuple[str, ...] = LENGTHS) -> ByHorizon:

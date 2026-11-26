@@ -895,3 +895,13 @@ def test_a_slow_step_is_logged_with_what_took_the_time(tmp_path):
             if e["event"] == "slow step"]
     assert slow and slow[0]["seconds"] == 8.0  # both windows' books
     assert slow[0]["parts"] == {"5m": 4.0, "15m": 4.0}
+
+
+def test_it_keeps_the_mac_awake_on_mains_power_while_it_runs():
+    from polybtc.recorder import stay_awake
+
+    started = []
+    stay_awake(4321, which=lambda name: f"/usr/bin/{name}",
+               start=lambda cmd, **kw: started.append(cmd))
+    assert started == [["/usr/bin/caffeinate", "-s", "-w", "4321"]]  # AC only; ends with us
+    assert stay_awake(4321, which=lambda name: None) is None  # not a Mac: nothing to do

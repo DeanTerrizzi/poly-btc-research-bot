@@ -453,6 +453,14 @@ uv run pytest
 uv run ruff check .
 ```
 
+## Staying up around the clock
+
+The recorder restarts by itself if it ever stops, reconnects to every source after a dropped
+connection, and catches up the BTC index after the Mac sleeps. While it runs it also keeps the
+Mac awake whenever it's plugged in (macOS's `caffeinate -s`). On battery the Mac may still sleep,
+to save the charge, and closing a laptop's lid always puts it to sleep. Nothing is recorded while
+the Mac sleeps or the internet is down, apart from the index, which is filled in afterwards.
+
 ## Plan
 
 1. **Record** market data. *(done, runs by itself)*
