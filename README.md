@@ -135,6 +135,7 @@ with its uncertainty ("+0.05% ± 0.26%: no edge yet").
 | Question | Answer |
 |---|---|
 | Does the fair-value model forecast better than the market? | No. On check days, the market's Brier score was 0.1286 on 5-minute windows against the best model's 0.1335 (8,390 windows), and 0.1492 against 0.1508 on 15-minute (3,094) |
+| With BTC's live price from four exchanges, second by second? | Closer, but no. On 9 recorded days: market 0.1614 against 0.1649 (5-minute, 2,443 windows), 0.1760 against 0.1794 (15-minute, 817); the market leads at every time left |
 | Do simple rules (favourites, long shots, streaks, time of day) pay after fees? | No: 1 of 475 time-and-price slices held up on both halves of the data, where luck alone makes about 11 a half look good |
 | Chart indicators (RSI, Bollinger, EMA crosses, ...)? | 0 of 32 beat the market's own price on check days |
 | Scalping, stops and take-profits? | 0 of 1,323 rules was reliably positive; a round trip costs about 5.8¢ |

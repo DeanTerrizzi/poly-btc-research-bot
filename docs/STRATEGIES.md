@@ -590,6 +590,26 @@ Since 2026-11-23 the paper accounts send orders that arrive a second later (`pap
 Kalshi-priced rule both ways. The earlier fills are kept in each account's
 `trades-instant.jsonl`.
 
+### The live model against the market, second by second (2026-11-26)
+
+`polybtc-calibrate --recorded` on 9 recorded days (2026-11-18 to 11-26), every 10 seconds of every
+window, against the recorder's live quotes (Brier score, lower is better):
+
+| | 5-minute (2,443 windows) | 15-minute (817 windows) |
+|---|---|---|
+| Market | **0.1614** | **0.1760** |
+| Live model (exchange prices) | 0.1649 | 0.1794 |
+| Feed model (the official index only) | 0.1680 | 0.1800 |
+
+Reading BTC's live price from the exchanges helps, as the theory said, most of all in the last
+minute (5m: 0.1126 against the feed model's 0.1242). But the market is ahead at every time left
+on both lengths, and further ahead in the last minute (0.1031). Every model's trades lost, even
+filled at the price seen (live model, 5c edge: -1.7c ± 1.9c on 5m, -3.4c ± 3.6c on 15m). On 5m the
+live model is under-confident (when it said 75%, Up won 79%); adjusting for that on these days
+would make a new model, to be judged on later days. The Kalshi-priced rule over the same days:
++3.7c ± 3.5c a contract filled at the price seen, +1.2c ± 4.7c (326 windows) with its order a
+second late, and 2,035 orders found the price gone. Noise either way.
+
 ## The markets, and their twins
 
 - **Polymarket US** runs BTC Up or Down windows of 5 minutes, 15 minutes, 1 hour and 1 day.
